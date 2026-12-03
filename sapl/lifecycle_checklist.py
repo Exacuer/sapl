@@ -362,6 +362,29 @@ def refresh_from_template(doctype, name):
 	return added
 
 
+@frappe.whitelist()
+def complete_activities(doctype, name, rows, status="Done", remarks=None):
+	"""Resolve several checklist activities at once (the form's Checklist > Complete Activities)."""
+	if doctype not in PROCESSES:
+		frappe.throw(_("Not an asset lifecycle document"))
+	if status not in RESOLVED:
+		frappe.throw(_("Status must be one of {0}").format(", ".join(RESOLVED)))
+	rows = set(frappe.parse_json(rows) or [])
+	doc = frappe.get_doc(doctype, name)
+	doc.check_permission("write")
+
+	changed = 0
+	for row in doc.get(PROCESSES[doctype].table) or []:
+		if row.name in rows and row.status not in RESOLVED:
+			row.status = status
+			if remarks:
+				row.remarks = remarks
+			changed += 1
+	if changed:
+		doc.save()  # check_rows checks who may complete each row and stamps completed by / on
+	return changed
+
+
 def get_progress(doctype, name):
 	"""(resolved, total) for one document's checklist."""
 	rows = frappe.get_all(

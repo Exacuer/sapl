@@ -20,13 +20,20 @@ sapl_hr.lifecycle_checklist = {
             frm.dashboard.add_indicator(__('Checklist {0}/{1}', [done, rows.length]), color);
             if (pending.length) {
                 frm.dashboard.add_comment(
-                    __('Complete before moving on from {0}: {1}', [__(state), pending.map((r) => frappe.utils.escape_html(r.activity_name)).join(', ')]),
+                    __('Complete before moving on from {0}: {1}', [__(state), pending.map((r) => frappe.utils.escape_html(r.activity_name)).join(', ')])
+                        + ' ' + __('Use Checklist > Complete Activities, or the Process Checklist table below.'),
                     'orange', true
                 );
             }
         }
 
         const closed = frm.doc.docstatus === 2 || ['Rejected', 'Cancelled'].includes(state);
+        // Open activities of the stages reached so far (a stage's rows get a due date when it starts)
+        const open_rows = rows.filter((r) => !['Done', 'Not Applicable'].includes(r.status) && (r.stage === state || r.due_date));
+        if (!frm.is_new() && !closed && open_rows.length && frm.perm[0] && frm.perm[0].write) {
+            frm.add_custom_button(__('Complete Activities'), () => sapl_hr.lifecycle_checklist.complete_dialog(frm, open_rows, state), __('Checklist'));
+        }
+
         if (!frm.is_new() && !closed && frm.perm[0] && frm.perm[0].write) {
             frm.add_custom_button(__('Refresh from Template'), () => {
                 frappe.call({
@@ -42,5 +49,45 @@ sapl_hr.lifecycle_checklist = {
                 });
             }, __('Checklist'));
         }
+    },
+    complete_dialog(frm, open_rows, state) {
+        const label = (r) => {
+            let text = frappe.utils.escape_html(r.activity_name);
+            if (r.stage !== state) text += ` (${frappe.utils.escape_html(__(r.stage))})`;
+            if (r.mandatory) text += ` <span class="text-danger">*</span>`;
+            if (r.attachment_required && !r.attachment) text += ` <span class="text-muted">${__('needs an attachment in the table')}</span>`;
+            return text;
+        };
+        const d = new frappe.ui.Dialog({
+            title: __('Complete Checklist Activities'),
+            fields: [
+                {
+                    fieldname: 'rows', fieldtype: 'MultiCheck', label: __('Activities'), columns: 1,
+                    options: open_rows.map((r) => ({
+                        label: label(r), value: r.name,
+                        checked: r.stage === state && !(r.attachment_required && !r.attachment),
+                    })),
+                },
+                { fieldname: 'status', fieldtype: 'Select', label: __('Mark as'), options: ['Done', 'Not Applicable'], default: 'Done' },
+                { fieldname: 'remarks', fieldtype: 'Small Text', label: __('Remarks') },
+            ],
+            primary_action_label: __('Update'),
+            primary_action(values) {
+                if (!values.rows || !values.rows.length) {
+                    frappe.msgprint(__('Select at least one activity'));
+                    return;
+                }
+                frappe.call({
+                    method: 'sapl.lifecycle_checklist.complete_activities',
+                    args: { doctype: frm.doctype, name: frm.doc.name, rows: values.rows, status: values.status, remarks: values.remarks },
+                    freeze: true,
+                }).then(({ message }) => {
+                    d.hide();
+                    frappe.show_alert({ message: __('{0} activities updated', [message || 0]), indicator: 'green' });
+                    frm.reload_doc();
+                });
+            },
+        });
+        d.show();
     },
 };
