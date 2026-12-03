@@ -3,6 +3,7 @@
 import frappe
 
 from sapl.api.dashboard.common import DEFAULT_INTERVIEW_ROUNDS, LOCATIONS
+from sapl.compat import interview_round_doctype, interview_round_name_field
 
 DEFAULT_SKILL = "General"
 
@@ -148,17 +149,18 @@ def ensure_default_skill():
 
 def ensure_interview_rounds():
 	skill = ensure_default_skill()
+	round_dt, name_field = interview_round_doctype(), interview_round_name_field()
 
 	for round_name in DEFAULT_INTERVIEW_ROUNDS:
-		if frappe.db.exists("Interview Round", {"round_name": round_name}):
+		if frappe.db.exists(round_dt, {name_field: round_name}):
 			continue
-		if frappe.db.exists("Interview Round", round_name):
+		if frappe.db.exists(round_dt, round_name):
 			continue
 
 		doc = frappe.get_doc(
 			{
-				"doctype": "Interview Round",
-				"round_name": round_name,
+				"doctype": round_dt,
+				name_field: round_name,
 				"expected_skill_set": [
 					{
 						"skill": skill,

@@ -27,3 +27,4 @@ sapl.patches.asset_management_dashboard
 sapl.patches.recruitment_offer_statuses
 sapl.patches.asset_lifecycle_templates
 sapl.patches.rehire_prerequisites
+sapl.patches.run_setup_patches

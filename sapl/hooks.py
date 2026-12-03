@@ -120,7 +120,7 @@ doctype_js = {
 # ------------
 
 # before_install = "sapl.install.before_install"
-# after_install = "sapl.install.after_install"
+after_install = "sapl.install.after_install"
 after_migrate = "sapl.setup.after_migrate"
 
 # Uninstallation

@@ -1,5 +1,7 @@
 import frappe
 
+from sapl.compat import interview_round_field
+
 
 def execute():
     """
@@ -30,7 +32,7 @@ def execute():
                 "job_applicant": applicant,
                 "docstatus": ["!=", 2],
             },
-            fieldname="interview_round",
+            fieldname=interview_round_field(),
             order_by="scheduled_on desc",
         )
 

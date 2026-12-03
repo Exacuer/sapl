@@ -8,6 +8,8 @@ import re
 import frappe
 from frappe.utils import get_last_day, getdate, today
 
+from sapl.compat import interview_round_doctype, interview_round_field, interview_round_name_field
+
 from sapl.api.dashboard.common import (
 	LOCATIONS,
 	applicant_agency_field,
@@ -288,7 +290,7 @@ def get_filter_options():
 		"years": years,
 		"months": months,
 		"managers": managers,
-		"interview_rounds": frappe.get_all("Interview Round", pluck="name", order_by="creation"),
+		"interview_rounds": frappe.get_all(interview_round_doctype(), pluck="name", order_by="creation"),
 		"interview_statuses": list(
 			dict.fromkeys(
 				[o for o in (frappe.get_meta("Interview").get_field("status").options or "").split("\n") if o]
@@ -367,7 +369,7 @@ def _interview_where(filters: dict) -> tuple[str, list[str], list]:
 		conditions.append("d.scheduled_on BETWEEN %s AND %s")
 		values.extend(period)
 	if filters.get("interview_round"):
-		conditions.append("d.interview_round = %s")
+		conditions.append(f"d.`{interview_round_field()}` = %s")
 		values.append(filters["interview_round"])
 	if filters.get("position") and frappe.db.has_column("Interview", POSITION_FIELD):
 		positions = position_values(filters["position"]) or ["__no_position__"]
@@ -442,8 +444,9 @@ def _interview_stages(filters: dict) -> list[dict]:
 	Interview Status filters on that latest interview (e.g. "Pending" at
 	Technical Test 1); Year / Month / Interviewer narrow the interviews considered.
 	"""
-	rounds = frappe.get_all("Interview Round", fields=["name", "round_name"], order_by="creation")
-	labels = {r.name: r.round_name or r.name for r in rounds}
+	name_field = interview_round_name_field()
+	rounds = frappe.get_all(interview_round_doctype(), fields=["name", name_field], order_by="creation")
+	labels = {r.name: r.get(name_field) or r.name for r in rounds}
 	stage_names = list(labels.values())
 	for required in ("Screening", "HR Round"):
 		if required not in stage_names:
@@ -461,7 +464,7 @@ def _interview_stages(filters: dict) -> list[dict]:
 			f"""
 			SELECT t.stage, COUNT(*) AS value
 			FROM (
-				SELECT d.interview_round AS stage, d.status,
+				SELECT d.`{interview_round_field()}` AS stage, d.status,
 					ROW_NUMBER() OVER (
 						PARTITION BY d.job_applicant ORDER BY d.scheduled_on DESC, d.creation DESC
 					) AS rn

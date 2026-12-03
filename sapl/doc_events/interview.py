@@ -1,5 +1,7 @@
 import frappe
 
+from sapl.compat import interview_round_field
+
 def update_latest_interview_round(doc, method=None):
     """
     After an Interview is saved, submitted or cancelled, update the
@@ -17,7 +19,7 @@ def update_latest_interview_round(doc, method=None):
             "job_applicant": doc.job_applicant,
             "docstatus": ["!=", 2],          # exclude cancelled
         },
-        fieldname="interview_round",
+        fieldname=interview_round_field(),
         order_by="scheduled_on desc",
     )
 
