@@ -37,7 +37,11 @@ frappe.ui.form.on('Asset Request', {
             frm.add_custom_button(__('Asset'), () => make_asset(frm), __('Create'));
         }
         if (frm.doc.asset && !frm.doc.asset_movement && ['Approved', 'Ordered', 'Received'].includes(state)) {
-            frm.add_custom_button(__('Issue to Employee'), () => call(frm, 'issue_asset', 'Asset Movement'), __('Create'));
+            // Not needed when the asset was created with the requester as custodian
+            frappe.db.get_value('Asset', frm.doc.asset, 'custodian').then(({ message }) => {
+                if (message && message.custodian === frm.doc.requested_by) return;
+                frm.add_custom_button(__('Issue to Employee'), () => call(frm, 'issue_asset', 'Asset Movement'), __('Create'));
+            });
         }
     },
 
@@ -75,6 +79,10 @@ function make_asset(frm) {
         company: frm.doc.company,
         purchase_date: frappe.datetime.get_today(),
         custom_asset_request: frm.doc.name,
+        // The requester gets the asset: ERPNext issues it to the custodian when the Asset is submitted
+        custodian: frm.doc.requested_by,
+        custom_employee_name: frm.doc.employee_name,
+        department: frm.doc.department,
         custom_ram: frm.doc.ram,
         custom_storage_capacity: frm.doc.storage_capacity,
         custom_windows_license: frm.doc.windows_license,
