@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import frappe
+
+from sapl.compat import save_standard_web_form
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 DISCLAIMER_TEXT = (
@@ -122,7 +124,7 @@ def ensure_web_forms():
 					changed = True
 
 		if changed:
-			doc.save(ignore_permissions=True)
+			save_standard_web_form(doc)
 
 
 def ensure_job_application_disclaimer():

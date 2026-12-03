@@ -19,3 +19,18 @@ def interview_round_name_field() -> str:
 def interview_round_field() -> str:
 	"""Field on Interview that links to the round / type."""
 	return "interview_round" if frappe.db.has_column("Interview", "interview_round") else "interview_type"
+
+
+def save_standard_web_form(doc):
+	"""Save a web form shipped by another app (e.g. HRMS job-application).
+
+	Frappe refuses to edit a Standard Web Form outside developer mode unless the
+	save happens during install / patch / fixtures, so production migrates
+	(after_migrate) failed. These saves are set-up code, so flag them as such.
+	"""
+	previous = frappe.flags.in_patch
+	frappe.flags.in_patch = True
+	try:
+		doc.save(ignore_permissions=True)
+	finally:
+		frappe.flags.in_patch = previous

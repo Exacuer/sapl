@@ -4,6 +4,8 @@ Employee Onboarding and its pre-onboarding web form."""
 from __future__ import annotations
 
 import frappe
+
+from sapl.compat import save_standard_web_form
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 from sapl.job_application_documents import DOCUMENT_FIELDS, GRID_COLUMNS, _grid_columns
@@ -79,7 +81,7 @@ def ensure_web_form():
 	for idx, row in enumerate(ordered, start=1):
 		row.idx = idx
 	doc.web_form_fields = ordered
-	doc.save(ignore_permissions=True)
+	save_standard_web_form(doc)
 
 
 def copy_from_job_applicant(doc, method=None):

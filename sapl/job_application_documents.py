@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import frappe
+
+from sapl.compat import save_standard_web_form
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 from sapl.job_application_disclaimer import WEB_FORMS
@@ -96,7 +98,7 @@ def ensure_web_forms():
 		for idx, row in enumerate(ordered, start=1):
 			row.idx = idx
 		doc.web_form_fields = ordered
-		doc.save(ignore_permissions=True)
+		save_standard_web_form(doc)
 
 
 def ensure_job_application_documents():

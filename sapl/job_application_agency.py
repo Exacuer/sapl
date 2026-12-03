@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import frappe
 
+from sapl.compat import save_standard_web_form
+
 from sapl.job_application_disclaimer import WEB_FORMS
 
 AGENCY_FIELD = "custom_agency_name_"
@@ -86,7 +88,7 @@ def ensure_web_forms():
 			for idx, row in enumerate(fields, start=1):
 				row.idx = idx
 			doc.web_form_fields = fields
-			doc.save(ignore_permissions=True)
+			save_standard_web_form(doc)
 
 
 def validate_other_agency(doc):
