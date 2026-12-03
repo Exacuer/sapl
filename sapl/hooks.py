@@ -42,6 +42,8 @@ add_to_apps_screen = [
 	}
 ]
 
+boot_session = ["sapl.boot.limit_desktop_apps"]
+
 website_route_rules = [
 	{"from_route": "/sapl_hr/<path:app_path>", "to_route": "sapl_hr"},
 ]
