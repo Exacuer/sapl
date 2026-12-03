@@ -91,10 +91,21 @@ LINK_CARDS = (
 	]),
 	("Reports", [
 		("Fixed Asset Register", "Report", "Fixed Asset Register"),
+		("Asset Ledger Report", "Report", "Asset Ledger Report"),
+		("Rented and Client Laptop Report", "Report", "Rented and Client Laptop Report"),
+		("Consolidated Asset Master Report", "Report", "Consolidated Asset Master Report"),
 		("Asset Depreciation Ledger", "Report", "Asset Depreciation Ledger"),
 		("Asset Depreciations and Balances", "Report", "Asset Depreciations and Balances"),
+		("Asset Request Report", "Report", "Asset Request Report"),
+		("Asset Transfer Report", "Report", "Asset Transfer Report"),
+		("Asset Repair Report", "Report", "Asset Repair Report"),
 		("Asset Maintenance", "Report", "Asset Maintenance"),
+		("Asset Disposal Report", "Report", "Asset Disposal Report"),
+		("Scrapped Asset Report", "Report", "Scrapped Asset Report"),
 		("Asset Activity", "DocType", "Asset Activity"),
+		("IT Renewal Report", "Report", "IT Renewal Report"),
+		("AWS Server Inventory Report", "Report", "AWS Server Inventory Report"),
+		("Software Installation Report", "Report", "Software Installation Report"),
 	]),
 	("IT Inventory", [
 		("SAPL AWS Server Inventory", "DocType", "SAPL AWS Server Inventory"),
@@ -187,7 +198,7 @@ def make_workspace():
 	for row in _shortcut_rows(LIFECYCLE_SHORTCUTS + QUICK_SHORTCUTS):
 		ws.append("shortcuts", row)
 	for card, links in LINK_CARDS:
-		links = [l for l in links if l[1] != "DocType" or frappe.db.exists("DocType", l[2])]
+		links = [l for l in links if l[1] not in ("DocType", "Report") or frappe.db.exists(l[1], l[2])]
 		ws.append("links", {"type": "Card Break", "label": card, "link_count": len(links)})
 		for label, link_type, target in links:
 			ws.append(
