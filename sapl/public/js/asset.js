@@ -104,7 +104,7 @@ frappe.ui.form.on('Asset', {
                     msg += __(', expected back {0}', [frappe.datetime.str_to_user(repair.custom_expected_return_date)]);
                 }
                 frm.dashboard.set_headline_alert(
-                    `<a href="/app/asset-repair/${encodeURIComponent(repair.name)}">${frappe.utils.escape_html(msg)} →</a>`,
+                    `<a href="${frappe.utils.get_form_link('Asset Repair', repair.name)}">${frappe.utils.escape_html(msg)} →</a>`,
                     'orange'
                 );
                 frm.add_custom_button(__('Open Repair'), () => frappe.set_route('Form', 'Asset Repair', repair.name), __('Manage'));
@@ -223,13 +223,28 @@ function render_lifecycle(frm, lc) {
     </div>`;
 
     sapl_lc_style();
+    // re-rendered on every refresh; a card moved out of the dashboard is not cleared by it
+    frm.layout.wrapper.find('.sapl-lc-host').remove();
     const $section = frm.dashboard.add_section(html, __('Lifecycle'));
+    sapl_lc_place(frm, $section);
     $section.find('.sapl-lc-step.clickable').on('click', function () {
         const step = shown[Number($(this).attr('data-step'))];
         step.action && step.action();
     });
     $section.find('.sapl-lc-history').on('click', () => open_asset_history(frm.doc.name));
     frm.dashboard.show();
+}
+
+// v15's Asset form has no tabs, so the form dashboard (and this card) is at the top.
+// ERPNext v16 added tabs and shows the dashboard only in the Connections tab, which hid
+// the card; move it to the top of the first tab instead.
+function sapl_lc_place(frm, $body) {
+    const first_tab = frm.layout.tabs && frm.layout.tabs.length && frm.layout.tabs[0].wrapper;
+    const $dashboard = frm.dashboard.parent;
+    if (!first_tab || $.contains(first_tab[0], $dashboard[0])) return;
+    // keep the dashboard's card styling by hosting the section in a form-dashboard wrapper
+    const $host = $('<div class="form-dashboard visible-section sapl-lc-host"></div>').prependTo(first_tab);
+    $body.closest('.form-dashboard-section').appendTo($host);
 }
 
 // Workflow state plus checklist progress, e.g. "Approved · checklist 2/5"
