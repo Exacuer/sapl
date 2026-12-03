@@ -1,0 +1,73 @@
+[
+  {
+    "doctype": "Property Setter",
+    "name": "Asset Movement-purpose-options",
+    "doc_type": "Asset Movement",
+    "doctype_or_field": "DocField",
+    "field_name": "purpose",
+    "property": "options",
+    "property_type": "Text",
+    "value": "\nIssue\nReceipt\nTransfer\nTransfer and Issue\nReturn to Company",
+    "module": "Sapl Hr",
+    "is_system_generated": 0
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Asset-purchase_date-read_only_depends_on",
+    "doc_type": "Asset",
+    "doctype_or_field": "DocField",
+    "field_name": "purchase_date",
+    "property": "read_only_depends_on",
+    "property_type": "Code",
+    "value": "",
+    "module": "Sapl Hr",
+    "is_system_generated": 0
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Asset-purchase_date-allow_on_submit",
+    "doc_type": "Asset",
+    "doctype_or_field": "DocField",
+    "field_name": "purchase_date",
+    "property": "allow_on_submit",
+    "property_type": "Check",
+    "value": "1",
+    "module": "Sapl Hr",
+    "is_system_generated": 0
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Job Applicant-status-options",
+    "doc_type": "Job Applicant",
+    "doctype_or_field": "DocField",
+    "field_name": "status",
+    "property": "options",
+    "property_type": "Text",
+    "value": "Open\nReplied\nRejected\nHold\nAccepted\nGot another offer\nClose\nOffer Accepted\nOffer Rejected\nJoined",
+    "module": "Sapl Hr",
+    "is_system_generated": 0
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Interview-status-options",
+    "doc_type": "Interview",
+    "doctype_or_field": "DocField",
+    "field_name": "status",
+    "property": "options",
+    "property_type": "Text",
+    "value": "Pending\nUnder Review\nCleared\nReject\nReschedule\nHold\nOffer Accepted\nOffer Rejected\nJoined",
+    "module": "Sapl Hr",
+    "is_system_generated": 0
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Asset Movement-main-track_changes",
+    "doc_type": "Asset Movement",
+    "doctype_or_field": "DocType",
+    "property": "track_changes",
+    "property_type": "Check",
+    "value": "1",
+    "module": "Sapl Hr",
+    "is_system_generated": 0
+  }
+]

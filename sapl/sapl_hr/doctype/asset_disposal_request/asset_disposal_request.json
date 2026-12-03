@@ -1,0 +1,357 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-11-24 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "asset",
+  "asset_name",
+  "asset_category",
+  "company",
+  "column_break_1",
+  "custodian",
+  "custodian_name",
+  "purchase_date",
+  "book_value",
+  "request_section",
+  "disposal_type",
+  "reason",
+  "details",
+  "column_break_2",
+  "request_date",
+  "requested_by",
+  "sale_section",
+  "customer",
+  "sale_amount",
+  "column_break_3",
+  "sales_invoice",
+  "checklist_section",
+  "asset_collected",
+  "data_wiped",
+  "column_break_4",
+  "licenses_removed",
+  "accessories_collected",
+  "result_section",
+  "disposal_date",
+  "disposal_certificate",
+  "column_break_5",
+  "journal_entry",
+  "checklist_section",
+  "lifecycle_template",
+  "lifecycle_checklist",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "AST-DSP-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "AST-DSP-.YYYY.-",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Asset",
+   "options": "Asset",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "asset.asset_name",
+   "fieldname": "asset_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Asset Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "asset.asset_category",
+   "fieldname": "asset_category",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Asset Category",
+   "options": "Asset Category",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "asset.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "asset.custodian",
+   "fieldname": "custodian",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Current Custodian",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "asset.custom_employee_name",
+   "fieldname": "custodian_name",
+   "fieldtype": "Data",
+   "label": "Custodian Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "asset.purchase_date",
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "label": "Purchase Date",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "asset.value_after_depreciation",
+   "fieldname": "book_value",
+   "fieldtype": "Currency",
+   "label": "Current Book Value",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "request_section",
+   "fieldtype": "Section Break",
+   "label": "Disposal"
+  },
+  {
+   "fieldname": "disposal_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Disposal Type",
+   "options": "\nScrap\nSell\nDonate",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Reason",
+   "options": "\nDamaged Beyond Repair\nObsolete\nEnd of Life\nLost or Stolen\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "details",
+   "fieldtype": "Small Text",
+   "label": "Details"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "request_date",
+   "fieldtype": "Date",
+   "label": "Request Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Requested By",
+   "options": "Employee"
+  },
+  {
+   "depends_on": "eval:doc.disposal_type=='Sell'",
+   "fieldname": "sale_section",
+   "fieldtype": "Section Break",
+   "label": "Sale"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Buyer (Customer)",
+   "mandatory_depends_on": "eval:doc.disposal_type=='Sell'",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "sale_amount",
+   "fieldtype": "Currency",
+   "label": "Sale Amount",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:!in_list(['Requested', 'Rejected'], doc.workflow_state) && !doc.__islocal",
+   "fieldname": "checklist_section",
+   "fieldtype": "Section Break",
+   "label": "Disposal Checklist"
+  },
+  {
+   "fieldname": "asset_collected",
+   "fieldtype": "Check",
+   "label": "Asset Collected from Employee"
+  },
+  {
+   "fieldname": "data_wiped",
+   "fieldtype": "Check",
+   "label": "Data Wiped / Disk Destroyed"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "licenses_removed",
+   "fieldtype": "Check",
+   "label": "Licenses Removed / Reassigned"
+  },
+  {
+   "fieldname": "accessories_collected",
+   "fieldtype": "Check",
+   "label": "Accessories Collected (charger, bag...)"
+  },
+  {
+   "depends_on": "eval:!in_list(['Requested', 'Rejected'], doc.workflow_state) && !doc.__islocal",
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "disposal_date",
+   "fieldtype": "Date",
+   "label": "Disposal Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "disposal_certificate",
+   "fieldtype": "Attach",
+   "label": "Disposal Certificate"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Scrap Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Asset Disposal Request",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "checklist_section",
+   "fieldtype": "Section Break",
+   "label": "Process Checklist"
+  },
+  {
+   "description": "Picked automatically from the process, asset category and type. Change it before saving to use another template.",
+   "fieldname": "lifecycle_template",
+   "fieldtype": "Link",
+   "label": "Lifecycle Template",
+   "no_copy": 1,
+   "options": "Asset Lifecycle Template",
+   "read_only_depends_on": "eval:!doc.__islocal"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "lifecycle_checklist",
+   "fieldtype": "Table",
+   "label": "Checklist",
+   "no_copy": 1,
+   "options": "Asset Lifecycle Checklist"
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-25 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sapl Hr",
+ "name": "Asset Disposal Request",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Infra Team",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "asset,asset_name",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "asset_name",
+ "track_changes": 1
+}

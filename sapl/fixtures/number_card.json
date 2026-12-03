@@ -1,0 +1,58 @@
+[
+  {
+    "doctype": "Number Card",
+    "name": "Total Employees",
+    "label": "Total Employees",
+    "document_type": "Employee",
+    "function": "Count",
+    "filters_json": "[[\"Employee\", \"status\", \"=\", \"Active\"]]",
+    "format": "#,###",
+    "icon": "users",
+    "color": "blue",
+    "is_public": 1,
+    "show_percentage_stats": 1,
+    "stats_time_interval": "Daily"
+  },
+  {
+    "doctype": "Number Card",
+    "name": "On Leave Today",
+    "label": "On Leave Today",
+    "document_type": "Leave Application",
+    "function": "Count",
+    "filters_json": "[[\"Leave Application\", \"status\", \"=\", \"Approved\"], [\"Leave Application\", \"from_date\", \"<=\", \"{{ frappe.utils.today() }}\"], [\"Leave Application\", \"to_date\", \">=\", \"{{ frappe.utils.today() }}\"]]",
+    "format": "#,###",
+    "icon": "calendar",
+    "color": "amber",
+    "is_public": 1,
+    "show_percentage_stats": 1,
+    "stats_time_interval": "Daily"
+  },
+  {
+    "doctype": "Number Card",
+    "name": "Pending Leave Approvals",
+    "label": "Pending Leave Approvals",
+    "document_type": "Leave Application",
+    "function": "Count",
+    "filters_json": "[[\"Leave Application\", \"status\", \"=\", \"Open\"]]",
+    "format": "#,###",
+    "icon": "clock",
+    "color": "red",
+    "is_public": 1,
+    "show_percentage_stats": 1,
+    "stats_time_interval": "Daily"
+  },
+  {
+    "doctype": "Number Card",
+    "name": "Pending Expense Claims",
+    "label": "Pending Expense Claims",
+    "document_type": "Expense Claim",
+    "function": "Count",
+    "filters_json": "[[\"Expense Claim\", \"approval_status\", \"=\", \"Draft\"]]",
+    "format": "#,###",
+    "icon": "credit-card",
+    "color": "rose",
+    "is_public": 1,
+    "show_percentage_stats": 1,
+    "stats_time_interval": "Daily"
+  }
+]

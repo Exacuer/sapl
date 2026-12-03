@@ -1,0 +1,23 @@
+[
+  {
+    "doctype": "Dashboard Chart",
+    "name": "Employee Department Distribution",
+    "chart_name": "Employee Department Distribution",
+    "chart_type": "Group By",
+    "type": "Pie",
+    "document_type": "Employee",
+    "filters_json": "[[\"Employee\", \"status\", \"=\", \"Active\"], [\"Employee\", \"department\", \"!=\", \"\"]]",
+    "group_by_type": "Count",
+    "group_by_based_on": "department",
+    "timeseries": 0,
+    "timespan": "Last Year",
+    "time_interval": "Yearly",
+    "is_public": 1,
+    "is_standard": 0,
+    "module": "Sapl Hr",
+    "colors": "[\"#10b981\", \"#f59e0b\", \"#6366f1\", \"#ec4899\", \"#8b5cf6\", \"#14b8a6\"]",
+    "use_report_chart": 0,
+    "source": "",
+    "y_axis": []
+  }
+]

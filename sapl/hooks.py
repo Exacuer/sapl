@@ -4,7 +4,47 @@ app_publisher = "hybrowlabs"
 app_description = "Sapl"
 app_email = "chinmay@hybrowlabs"
 app_license = "mit"
+
+fixtures = [
+    "Custom Field",
+    "Number Card",
+    {
+        "dt": "Property Setter",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Asset Movement-purpose-options",
+                    "Asset-purchase_date-read_only_depends_on",
+                    "Asset-purchase_date-allow_on_submit",
+                    "Job Applicant-status-options",
+                    "Interview-status-options",
+                    "Asset Movement-main-track_changes",
+                ],
+            ]
+        ],
+    },
+]
+
+# Apps
+# ------------------
 # required_apps = []
+
+# Each item in the list will be shown as an app in the apps page
+add_to_apps_screen = [
+	{
+		"name": "sapl",
+		"logo": "/assets/sapl/desk/favicon.png",
+		"title": "Sapl Hr",
+		"route": "/sapl_hr",
+		"has_permission": "sapl.api.permission.has_app_permission",
+	}
+]
+
+website_route_rules = [
+	{"from_route": "/sapl_hr/<path:app_path>", "to_route": "sapl_hr"},
+]
 
 # Includes in <head>
 # ------------------
@@ -29,7 +69,19 @@ app_license = "mit"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+doctype_list_js = {
+	"Job Applicant": "public/js/job_applicant_list.js",
+	"Interview": "public/js/interview_list.js",
+	"Asset Repair": "public/js/asset_repair_list.js",
+}
+page_js = {"organizational-chart": "public/js/organizational_chart.js"}
+doctype_js = {
+    "Employee": "public/js/employee.js",
+    "Job Offer": "public/js/job_offer.js",
+    "Asset": "public/js/asset.js",
+    "Asset Movement": "public/js/asset_movement.js",
+    "Asset Repair": "public/js/asset_repair.js",
+}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
@@ -69,6 +121,7 @@ app_license = "mit"
 
 # before_install = "sapl.install.before_install"
 # after_install = "sapl.install.after_install"
+after_migrate = "sapl.setup.after_migrate"
 
 # Uninstallation
 # ------------
@@ -114,21 +167,80 @@ app_license = "mit"
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+override_doctype_class = {
+	"Asset Movement": "sapl.overrides.asset_movement.CustomAssetMovement",
+}
 
 # Document Events
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+    "Asset": {
+        "before_validate": [
+            "sapl.doc_events.asset.fill_from_item",
+            "sapl.doc_events.asset.default_purchase_date",
+            "sapl.doc_events.asset.set_barcode_no",
+        ],
+        "after_insert": "sapl.doc_events.asset.link_asset_request",
+        "before_update_after_submit": [
+            "sapl.doc_events.asset.validate_purchase_date",
+            "sapl.doc_events.asset.set_barcode_no",
+        ],
+    },
+    "Asset Repair": {
+        "before_validate": "sapl.doc_events.asset_repair.before_validate",
+        "validate": [
+            "sapl.doc_events.asset_repair.validate",
+            "sapl.lifecycle_checklist.validate",
+        ],
+        "after_insert": "sapl.doc_events.asset_repair.after_insert",
+        # Frappe v15 also runs on_update when a document is submitted (Mark Repaired)
+        "on_update": [
+            "sapl.doc_events.asset_repair.on_update",
+            "sapl.lifecycle_checklist.on_update",
+        ],
+        "before_update_after_submit": "sapl.lifecycle_checklist.before_update_after_submit",
+        "on_update_after_submit": "sapl.lifecycle_checklist.on_update",
+        "on_cancel": "sapl.lifecycle_checklist.sync_todos",
+    },
+    # Asset Lifecycle Template checklists (Asset Repair above)
+    **{
+        doctype: {
+            "validate": "sapl.lifecycle_checklist.validate",
+            "on_update": "sapl.lifecycle_checklist.on_update",
+            "before_update_after_submit": "sapl.lifecycle_checklist.before_update_after_submit",
+            "on_update_after_submit": "sapl.lifecycle_checklist.on_update",
+            "on_cancel": "sapl.lifecycle_checklist.sync_todos",
+        }
+        for doctype in ("Asset Request", "Asset Disposal Request")
+    },
+    "Asset Movement": {
+        "validate": "sapl.doc_events.asset_movement.validate",
+        "on_submit": "sapl.doc_events.asset_movement.on_submit",
+        "on_cancel": "sapl.doc_events.asset_movement.on_cancel",
+    },
+    "Interview": {
+        "on_update": "sapl.doc_events.interview.update_latest_interview_round",
+        "on_submit": "sapl.doc_events.interview.update_latest_interview_round",
+        "on_cancel": "sapl.doc_events.interview.update_latest_interview_round",
+    },
+    "Job Applicant": {
+        "validate": "sapl.doc_events.job_applicant.validate",
+    },
+    "Employee Onboarding": {
+        "validate": "sapl.employee_onboarding_documents.copy_from_job_applicant",
+    },
+    "Employee": {
+        # Rehire: fill the new profile from the previous record (sapl.rehire)
+        "before_insert": "sapl.rehire.apply_rehire",
+        "validate": "sapl.rehire.validate",
+        "after_insert": [
+            "sapl.employee_onboarding_documents.copy_attachments_to_employee",
+            "sapl.rehire.after_insert",
+        ],
+    },
+}
 
 # Scheduled Tasks
 # ---------------
@@ -226,4 +338,9 @@ override_whitelisted_methods = {
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
+
+# Translation
+# ------------
+# List of apps whose translatable strings should be excluded from this app's translations.
+# ignore_translatable_strings_from = []
 

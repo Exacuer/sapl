@@ -1,6 +1,29 @@
 [pre_model_sync]
 # Patches added in this section will be executed before doctypes are migrated
 # Read docs to understand patches: https://frappeframework.com/docs/v14/user/en/database-migrations
+sapl.patches.aws_inventory_core_to_int
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+
+
+sapl.patches.backfill_current_interview_round
+sapl.patches.ensure_dashboard_masters
+sapl.patches.link_sapl_hr_dashboards_in_hr_workspace
+sapl.patches.add_job_application_disclaimer
+sapl.patches.add_job_application_documents
+sapl.patches.job_application_documents_grid
+sapl.patches.rename_ssl_valid_date
+sapl.patches.sync_asset_employee_name
+sapl.patches.backfill_asset_purchase_date
+sapl.patches.add_employee_onboarding_documents
+sapl.patches.asset_spare_and_item_name
+sapl.patches.asset_barcode_no
+sapl.patches.asset_hardware_configuration
+sapl.patches.asset_repair_workflow
+sapl.patches.asset_lifecycle_workflows
+sapl.patches.asset_management_workspace
+sapl.patches.asset_management_dashboard
+sapl.patches.recruitment_offer_statuses
+sapl.patches.asset_lifecycle_templates
+sapl.patches.rehire_prerequisites

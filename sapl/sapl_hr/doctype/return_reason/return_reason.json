@@ -1,0 +1,113 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:return_reason",
+ "creation": "2026-10-21 12:00:00.000000",
+ "description": "Reasons used when an asset is returned to the company (Submit to Company)",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "return_reason",
+  "scrap_asset",
+  "mark_as_spare",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "return_reason",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Return Reason",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "description": "Scrap the asset (status becomes Scrapped) when the return Asset Movement is submitted",
+   "fieldname": "scrap_asset",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Scrap Asset on Return"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.scrap_asset",
+   "description": "Mark the asset as Spare (available to issue again) when the return Asset Movement is submitted",
+   "fieldname": "mark_as_spare",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Mark Asset as Spare on Return"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-02 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sapl Hr",
+ "name": "Return Reason",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Stock Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Stock User"
+  },
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

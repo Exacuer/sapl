@@ -1,0 +1,36 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-09-15 12:13:46.055349",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "asset_software"
+ ],
+ "fields": [
+  {
+   "fieldname": "asset_software",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Asset Software",
+   "options": "Asset Software",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-09-18 14:04:35.600139",
+ "modified_by": "Administrator",
+ "module": "Sapl Hr",
+ "name": "Asset Software Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
