@@ -38,8 +38,17 @@ class AssetDisposalRequest(Document):
 		docstatus, status = frappe.db.get_value("Asset", self.asset, ["docstatus", "status"])
 		if docstatus != 1:
 			frappe.throw(_("Asset {0} must be submitted").format(self.asset))
-		if status in FINAL_ASSET_STATUSES and self.docstatus == 0:
+		if status in FINAL_ASSET_STATUSES and self.docstatus == 0 and not self.sold_through_own_invoice(status):
 			frappe.throw(_("Asset {0} is already {1}").format(frappe.bold(self.asset), status))
+
+	def sold_through_own_invoice(self, status):
+		"""Submitting this request's Sales Invoice marks the asset Sold before Mark Disposed."""
+		return (
+			status == "Sold"
+			and self.disposal_type == "Sell"
+			and self.sales_invoice
+			and frappe.db.get_value("Sales Invoice", self.sales_invoice, "docstatus") == 1
+		)
 
 	def validate_single_open_request(self):
 		if self.docstatus != 0 or (self.workflow_state or "Requested") not in OPEN_STATES:
