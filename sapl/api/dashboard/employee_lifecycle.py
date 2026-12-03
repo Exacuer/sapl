@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import frappe
+from frappe.utils import getdate
 
 from sapl.api.dashboard.common import (
+	count_by,
 	between,
 	distinct_values,
 	has_column,
@@ -89,27 +91,20 @@ def _recent(doctype: str, fields: list[str], filters: dict, limit=15) -> list[di
 def _grouped(doctype: str, field: str, filters: dict, limit=12) -> list[dict]:
 	if not frappe.db.exists("DocType", doctype) or not has_column(doctype, field):
 		return []
-	rows = frappe.get_all(
-		doctype,
-		filters=_record_filters(doctype, filters),
-		fields=[field, "count(name) as value"],
-		group_by=field,
-		order_by="value desc",
-		limit_page_length=limit,
-	)
-	return with_colors([{"name": r.get(field) or "Other", "value": r.value} for r in rows])
+	rows = count_by(doctype, field, _record_filters(doctype, filters), limit=limit)
+	return with_colors([{"name": r.name or "Other", "value": r.value} for r in rows])
 
 
 def _year_on_year(doctype: str, filters: dict) -> list[dict]:
 	date_field = DATE_FIELDS[doctype]
 	if not frappe.db.exists("DocType", doctype) or not has_column(doctype, date_field):
 		return []
-	rows = frappe.get_all(
+	rows = count_by(
 		doctype,
-		filters={**_record_filters(doctype, filters), date_field: ["is", "set"]},
-		fields=[f"YEAR({date_field}) as name", "count(name) as value"],
-		group_by=f"YEAR({date_field})",
-		order_by="name asc",
+		date_field,
+		{**_record_filters(doctype, filters), date_field: ["is", "set"]},
+		key=lambda d: getdate(d).year,
+		order="name asc",
 	)
 	return with_colors([{"name": str(r.name), "value": r.value} for r in rows])
 

@@ -137,6 +137,31 @@ def applicant_job_field() -> str | None:
 	)
 
 
+def count_by(doctype: str, field: str, filters: dict | None = None, *, key=None, order="value desc",
+		limit: int | None = None) -> list[dict]:
+	"""Rows per value of `field` as [{"name": value, "value": count}].
+
+	Counted in Python: Frappe v16 rejects SQL functions as strings in get_all fields
+	("count(name) as value") and v15 does not accept the dict syntax that replaces them.
+	get_all keeps the user's permissions. `key` maps the raw value (e.g. a date to its year).
+	"""
+	from collections import Counter, defaultdict
+
+	# Group like MariaDB's GROUP BY does: case-insensitive, trailing spaces ignored
+	counts, spellings = Counter(), defaultdict(Counter)
+	for v in frappe.get_all(doctype, filters=filters or {}, pluck=field):
+		v = key(v) if key and v is not None else v
+		group = v.rstrip().casefold() if isinstance(v, str) else v
+		counts[group] += 1
+		spellings[group][v] += 1
+	rows = [frappe._dict(name=spellings[g].most_common(1)[0][0], value=n) for g, n in counts.items()]
+	if order == "value desc":
+		rows.sort(key=lambda r: r.value, reverse=True)
+	else:
+		rows.sort(key=lambda r: (r.name is None, str(r.name)))
+	return rows[:limit] if limit else rows
+
+
 def group_count(doctype: str, field: str, filters: dict | None = None) -> list[dict]:
 	filters = dict(filters or {})
 	if not field or not has_column(doctype, field):
@@ -145,14 +170,7 @@ def group_count(doctype: str, field: str, filters: dict | None = None) -> list[d
 	# Only require the field to be set when it is not already filtered.
 	if field not in filters:
 		filters[field] = ["is", "set"]
-	rows = frappe.get_all(
-		doctype,
-		filters=filters,
-		fields=[field, "count(name) as value"],
-		group_by=field,
-		order_by="value desc",
-	)
-	return [{"name": r.get(field) or "Not Set", "value": r.value} for r in rows]
+	return [{"name": r.name or "Not Set", "value": r.value} for r in count_by(doctype, field, filters)]
 
 
 def metric_colors():

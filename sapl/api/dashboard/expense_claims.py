@@ -5,6 +5,7 @@ from __future__ import annotations
 import frappe
 
 from sapl.api.dashboard.common import (
+	count_by,
 	between,
 	distinct_values,
 	month_bounds,
@@ -67,7 +68,7 @@ def _metrics(filters: dict) -> dict:
 	base = _claim_filters(filters)
 	total_amount = 0
 	if frappe.db.has_column("Expense Claim", "total_claimed_amount"):
-		total_amount = frappe.db.get_value("Expense Claim", base, "sum(total_claimed_amount)") or 0
+		total_amount = sum(frappe.get_all("Expense Claim", filters=base, pluck="total_claimed_amount", limit=0) or [0])
 	return {
 		"total_claims": frappe.db.count("Expense Claim", base),
 		"approved": frappe.db.count("Expense Claim", {**base, "approval_status": "Approved"}),
@@ -107,15 +108,8 @@ def _by_type(filters: dict) -> list[dict]:
 def _by_department(filters: dict) -> list[dict]:
 	if not frappe.db.has_column("Expense Claim", "department"):
 		return []
-	rows = frappe.get_all(
-		"Expense Claim",
-		filters=_claim_filters(filters),
-		fields=["department", "count(name) as value"],
-		group_by="department",
-		order_by="value desc",
-		limit_page_length=15,
-	)
-	return with_colors([{"name": r.department or "Not Set", "value": r.value} for r in rows])
+	rows = count_by("Expense Claim", "department", _claim_filters(filters), limit=15)
+	return with_colors([{"name": r.name or "Not Set", "value": r.value} for r in rows])
 
 
 def _by_status(filters: dict) -> list[dict]:
@@ -138,13 +132,8 @@ def _advance_status(filters: dict) -> list[dict]:
 		adv_filters["department"] = filters["department"]
 	if filters.get("employee"):
 		adv_filters["employee"] = filters["employee"]
-	rows = frappe.get_all(
-		"Employee Advance",
-		filters=adv_filters,
-		fields=["status", "count(name) as value"],
-		group_by="status",
-	)
-	return with_colors([{"name": r.status or "Other", "value": r.value} for r in rows])
+	rows = count_by("Employee Advance", "status", adv_filters)
+	return with_colors([{"name": r.name or "Other", "value": r.value} for r in rows])
 
 
 def _recent(filters: dict) -> list[dict]:

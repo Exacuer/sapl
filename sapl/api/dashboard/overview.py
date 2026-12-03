@@ -6,6 +6,7 @@ import frappe
 from frappe.utils import today
 
 from sapl.api.dashboard.common import (
+	count_by,
 	between,
 	distinct_values,
 	employee_base_filters,
@@ -23,14 +24,7 @@ def _department_health(filters: dict) -> list[dict]:
 	Employment Type narrow it."""
 	emp_filters = employee_base_filters({k: v for k, v in filters.items() if k != "department"})
 	emp_filters["department"] = ["is", "set"]
-	rows = frappe.get_all(
-		"Employee",
-		filters=emp_filters,
-		fields=["department as name", "count(name) as value"],
-		group_by="department",
-		order_by="value desc",
-	)
-	return with_colors(rows)
+	return with_colors(count_by("Employee", "department", emp_filters))
 
 
 def _recent_leaves(filters: dict) -> list[dict]:

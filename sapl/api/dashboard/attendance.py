@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import frappe
+from frappe.utils import getdate
 
 from sapl.api.dashboard.common import (
+	count_by,
 	distinct_values,
 	employee_location_field,
 	month_bounds,
@@ -146,28 +148,15 @@ def _by_status(filters: dict) -> list[dict]:
 def _by_department(filters: dict) -> list[dict]:
 	if not frappe.db.has_column("Attendance", "department"):
 		return []
-	rows = frappe.get_all(
-		"Attendance",
-		filters=_attendance_filters(filters),
-		fields=["department", "count(name) as value"],
-		group_by="department",
-		order_by="value desc",
-		limit_page_length=15,
-	)
-	return with_colors([{"name": r.department or "Not Set", "value": r.value} for r in rows])
+	rows = count_by("Attendance", "department", _attendance_filters(filters), limit=15)
+	return with_colors([{"name": r.name or "Not Set", "value": r.value} for r in rows])
 
 
 def _attendance_count(filters: dict) -> list[dict]:
 	"""Attendance per day in the selected month (this month by default)."""
-	rows = frappe.get_all(
-		"Attendance",
-		filters=_attendance_filters(filters),
-		fields=["attendance_date", "count(name) as value"],
-		group_by="attendance_date",
-		order_by="attendance_date asc",
-	)
+	rows = count_by("Attendance", "attendance_date", _attendance_filters(filters), order="name asc")
 	return with_colors(
-		[{"name": r.attendance_date.strftime("%d-%b"), "value": r.value} for r in rows]
+		[{"name": getdate(r.name).strftime("%d-%b"), "value": r.value} for r in rows if r.name]
 	)
 
 
@@ -187,14 +176,7 @@ def _shift_breakup(filters: dict) -> list[dict]:
 	employee_ids = _employee_ids_for_department(filters, _resolve_employee_ids(filters))
 	if employee_ids is not None:
 		shift_filters["employee"] = ["in", employee_ids or ["__none__"]]
-	rows = frappe.get_all(
-		"Shift Assignment",
-		filters=shift_filters,
-		fields=[f"{field} as name", "count(name) as value"],
-		group_by=field,
-		order_by="value desc",
-		limit_page_length=12,
-	)
+	rows = count_by("Shift Assignment", field, shift_filters, limit=12)
 	return with_colors([{"name": r.name or "Not Set", "value": r.value} for r in rows])
 
 

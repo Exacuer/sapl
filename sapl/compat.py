@@ -41,3 +41,12 @@ def sell_qty_kwarg(make_sales_invoice) -> dict:
 	import inspect
 
 	return {"sell_qty": 1} if "sell_qty" in inspect.signature(make_sales_invoice).parameters else {}
+
+
+def asset_cost_field() -> str:
+	"""Asset purchase cost column: gross_purchase_amount (v15) / net_purchase_amount (v16)."""
+	return "gross_purchase_amount" if frappe.db.has_column("Asset", "gross_purchase_amount") else "net_purchase_amount"
+
+
+def asset_cost(asset_doc):
+	return asset_doc.get("gross_purchase_amount") or asset_doc.get("net_purchase_amount")

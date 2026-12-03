@@ -3,8 +3,10 @@
 
 import re
 import frappe
+
 from frappe import _
 
+from sapl.compat import asset_cost_field
 from sapl.utils_asset import add_barcode_column
 
 
@@ -136,7 +138,7 @@ def get_data(filters):
 			a.status,
 			a.journal_entry_for_scrap,
 			a.supplier,
-			a.gross_purchase_amount,
+			a.`{asset_cost_field()}` AS gross_purchase_amount,
 			a.company,
 			a.department,
 			a.owner,

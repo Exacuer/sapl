@@ -4,6 +4,8 @@ import frappe
 from frappe import _
 from frappe.utils import date_diff, getdate, now_datetime
 
+from sapl.compat import asset_cost
+
 PURPOSE_LABELS = {
 	"Issue": _("Issued"),
 	"Receipt": _("Received"),
@@ -73,7 +75,7 @@ def get_asset_history(asset):
 		"location": a.location,
 		"department": a.department,
 		"purchase_date": a.purchase_date,
-		"gross_purchase_amount": a.gross_purchase_amount,
+		"gross_purchase_amount": asset_cost(a),
 		"value_after_depreciation": a.get("value_after_depreciation"),
 		"warranty_end": a.get("custom_warranty_end_date_"),
 		"barcode": a.get("custom_barcode_no"),
@@ -126,7 +128,7 @@ def get_asset_history(asset):
 	)
 	add(a.purchase_date, "purchase", _("Purchased") + (f" · {a.supplier}" if a.get("supplier") else ""),
 		purchase_doc[0], purchase_doc[1],
-		frappe.format_value(a.gross_purchase_amount, {"fieldtype": "Currency"}) if a.gross_purchase_amount else None)
+		frappe.format_value(asset_cost(a), {"fieldtype": "Currency"}) if asset_cost(a) else None)
 	add(a.creation, "created", _("Asset record created"), detail=_("by {0}").format(a.owner))
 
 	# Movements
