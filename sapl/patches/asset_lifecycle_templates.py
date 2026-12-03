@@ -58,7 +58,9 @@ def execute():
 		if frappe.db.exists("Asset Lifecycle Template", title):
 			continue
 		doc = frappe.new_doc("Asset Lifecycle Template")
-		doc.update({"title": title, "process_type": process_type, "is_default": 1})
+		# No company: new_doc fills it from the user's default company, which would
+		# hide the template from every other company's documents
+		doc.update({"title": title, "process_type": process_type, "is_default": 1, "company": None})
 		for name, stage, role, mandatory, due, attach, instructions in activities:
 			if not frappe.db.exists("Role", role):
 				role = "HR Manager"

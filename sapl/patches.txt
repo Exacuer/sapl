@@ -28,3 +28,4 @@ sapl.patches.recruitment_offer_statuses
 sapl.patches.asset_lifecycle_templates
 sapl.patches.rehire_prerequisites
 sapl.patches.run_setup_patches
+sapl.patches.lifecycle_templates_for_all_companies

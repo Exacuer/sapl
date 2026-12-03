@@ -40,7 +40,7 @@
   "disposal_certificate",
   "column_break_5",
   "journal_entry",
-  "checklist_section",
+  "process_checklist_section",
   "lifecycle_template",
   "lifecycle_checklist",
   "amended_from"
@@ -273,7 +273,7 @@
   },
   {
    "collapsible": 0,
-   "fieldname": "checklist_section",
+   "fieldname": "process_checklist_section",
    "fieldtype": "Section Break",
    "label": "Process Checklist"
   },
@@ -297,7 +297,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-25 10:00:00.000000",
+ "modified": "2026-12-03 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sapl Hr",
  "name": "Asset Disposal Request",
