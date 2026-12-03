@@ -51,6 +51,7 @@ def after_migrate():
 	from sapl.job_application_agency import ensure_job_application_agency
 
 	ensure_job_application_agency()
+	use_sapl_org_chart_in_sidebar()
 
 
 def ensure_genders():
@@ -175,3 +176,27 @@ def ensure_interview_rounds():
 def ensure_employee_locations_note():
 	"""Locations are Select options on custom fields; keep list in sync in docs."""
 	_ = LOCATIONS
+
+
+HRMS_ORG_CHART = "organizational-chart"
+SAPL_ORG_CHART = "sapl-org-chart"
+
+
+def use_sapl_org_chart_in_sidebar():
+	"""HRMS v16 turned its Organizational Chart into a Frappe UI app, which the page_js
+	override cannot reach; point the desk sidebar at Sapl's chart page instead.
+
+	Sidebars are standard records re-synced from HRMS on every migrate, so this runs
+	after each one. On v15 (classic page) nothing changes.
+	"""
+	if not frappe.db.exists("DocType", "Sidebar Item") or not frappe.db.exists("Page", SAPL_ORG_CHART):
+		return
+	if frappe.db.get_value("Page", HRMS_ORG_CHART, "type") != "Frappe UI":
+		return
+	rows = frappe.get_all(
+		"Sidebar Item", filters={"link_type": "Page", "link_to": HRMS_ORG_CHART}, pluck="name"
+	)
+	for row in rows:
+		frappe.db.set_value("Sidebar Item", row, "link_to", SAPL_ORG_CHART, update_modified=False)
+	if rows:
+		frappe.clear_cache()
