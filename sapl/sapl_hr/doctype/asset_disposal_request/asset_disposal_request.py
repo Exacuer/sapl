@@ -14,6 +14,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate, today
 
+from sapl.compat import sell_qty_kwarg
 from sapl.utils_workflow import employee_user, notify, require, session_employee, users_with_role
 
 OPEN_STATES = ("Requested", "Approved")
@@ -132,7 +133,7 @@ def create_sales_invoice(name):
 	from erpnext.assets.doctype.asset.asset import make_sales_invoice
 
 	item_code = frappe.db.get_value("Asset", req.asset, "item_code")
-	si = make_sales_invoice(req.asset, item_code, req.company)
+	si = make_sales_invoice(req.asset, item_code, req.company, **sell_qty_kwarg(make_sales_invoice))
 	si.customer = req.customer
 	if req.sale_amount:
 		for row in si.items:

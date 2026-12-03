@@ -34,3 +34,10 @@ def save_standard_web_form(doc):
 		doc.save(ignore_permissions=True)
 	finally:
 		frappe.flags.in_patch = previous
+
+
+def sell_qty_kwarg(make_sales_invoice) -> dict:
+	"""ERPNext v16 added a required `sell_qty` to assets' make_sales_invoice (v15 has none)."""
+	import inspect
+
+	return {"sell_qty": 1} if "sell_qty" in inspect.signature(make_sales_invoice).parameters else {}
