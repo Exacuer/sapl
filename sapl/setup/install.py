@@ -8,6 +8,8 @@ patches are idempotent, so they are run here after install, and once more by
 """
 
 import frappe
+from frappe.modules.utils import sync_customizations
+from frappe.utils.fixtures import sync_fixtures
 
 SETUP_PATCHES = (
 	"sapl.patches.ensure_dashboard_masters",
@@ -34,6 +36,12 @@ SETUP_PATCHES = (
 
 
 def run_setup_patches():
+	# Frappe syncs fixtures and <module>/custom/*.json only after after_install (and after
+	# patches on migrate), but the set-up below needs those custom fields to exist
+	sync_fixtures("sapl")
+	sync_customizations("sapl")
+	frappe.clear_cache()
+
 	for patch in SETUP_PATCHES:
 		frappe.get_attr(f"{patch}.execute")()
 		frappe.db.commit()

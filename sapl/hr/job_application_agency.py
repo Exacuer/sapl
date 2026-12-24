@@ -44,6 +44,11 @@ def ensure_agencies():
 
 def ensure_web_forms():
 	"""Agency Name dropdown in the Source section; free text only when "Other" is picked."""
+	# Saving a web form fails when it lists a field the doctype does not have
+	meta = frappe.get_meta("Job Applicant")
+	if not (meta.has_field(AGENCY_FIELD) and meta.has_field(OTHER_AGENCY_FIELD)):
+		return
+
 	for name in WEB_FORMS:
 		if not frappe.db.exists("Web Form", name):
 			continue
