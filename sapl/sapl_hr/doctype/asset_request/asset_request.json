@@ -227,9 +227,8 @@
   },
   {
    "fieldname": "preferred_vendor",
-   "fieldtype": "Link",
-   "label": "Vendor",
-   "options": "Supplier"
+   "fieldtype": "Data",
+   "label": "Vendor"
   },
   {
    "fieldname": "estimated_cost",
@@ -252,7 +251,8 @@
    "label": "Purchase Order",
    "no_copy": 1,
    "options": "Purchase Order",
-   "read_only": 1
+   "read_only": 1,
+   "depends_on": "eval:doc.purchase_order"
   },
   {
    "depends_on": "eval:!in_list(['Requested', 'Rejected'], doc.workflow_state) && !doc.__islocal",
@@ -324,7 +324,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-25 10:00:00.000000",
+ "modified": "2026-12-18 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sapl Hr",
  "name": "Asset Request",

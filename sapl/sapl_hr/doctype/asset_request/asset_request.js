@@ -2,7 +2,7 @@
 // Copyright (c) 2026, parag and contributors
 const HINTS = {
     Requested: __('Waiting for approval by HR Manager.'),
-    Approved: __('Approved. Create a Purchase Order (or an Asset directly), or issue a spare asset from stock and mark Received.'),
+    Approved: __('Approved. Create the Asset (or pick a spare asset in Asset Issued), then Mark Received.'),
     Ordered: __('Ordered. Create the Asset when it arrives, set it in Asset Issued, then Mark Received.'),
     Received: __('Received. Issue it to the employee if not done yet.'),
     Rejected: __('This request was rejected.'),
@@ -31,9 +31,6 @@ frappe.ui.form.on('Asset Request', {
         if (frm.is_new() || !frm.perm[0]?.write) return;
 
         if (['Approved', 'Ordered'].includes(state)) {
-            if (!frm.doc.purchase_order) {
-                frm.add_custom_button(__('Purchase Order'), () => call(frm, 'create_purchase_order', 'Purchase Order'), __('Create'));
-            }
             frm.add_custom_button(__('Asset'), () => make_asset(frm), __('Create'));
         }
         if (frm.doc.asset && !frm.doc.asset_movement && ['Approved', 'Ordered', 'Received'].includes(state)) {
@@ -83,6 +80,7 @@ function make_asset(frm) {
         custodian: frm.doc.requested_by,
         custom_employee_name: frm.doc.employee_name,
         department: frm.doc.department,
+        custom_vendor_name: frm.doc.preferred_vendor,
         custom_ram: frm.doc.ram,
         custom_storage_capacity: frm.doc.storage_capacity,
         custom_windows_license: frm.doc.windows_license,

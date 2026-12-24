@@ -160,7 +160,8 @@ function render_lifecycle(frm, lc) {
             label: __('Purchased'),
             state: frm.doc.purchase_date ? 'done' : 'todo',
             detail: fmt(frm.doc.purchase_date) || __('Not recorded'),
-            sub: esc(frm.doc.purchase_receipt || frm.doc.purchase_invoice || frm.doc.supplier || ''),
+            sub: esc([frm.doc.custom_vendor_name, frm.doc.custom_invoice_no && __('Bill {0}', [frm.doc.custom_invoice_no])]
+                .filter(Boolean).join(' · ') || frm.doc.purchase_receipt || frm.doc.purchase_invoice || frm.doc.supplier || ''),
             action: frm.doc.purchase_receipt ? open_form('Purchase Receipt', frm.doc.purchase_receipt)
                 : frm.doc.purchase_invoice ? open_form('Purchase Invoice', frm.doc.purchase_invoice)
                 : () => frm.scroll_to_field('purchase_date'),

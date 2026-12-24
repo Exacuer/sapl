@@ -4,16 +4,17 @@
 
 Workflow (sapl.patches.asset_lifecycle_workflows):
 	Requested -> Approved | Rejected
-	Approved  -> Ordered (purchase) | Received (fulfilled from spare stock)
-	Ordered   -> Received (submits)
+	Approved  -> Received (submits; Asset created from the request or a spare picked)
+	Ordered   -> Received (only requests ordered before the purchase step was removed)
 	Rejected  -> Requested (reopen)
 	Received  -> Cancelled
+
+The ERPNext purchase module is not used: purchase details are typed on the Asset.
 """
 
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import today
 
 from sapl.utils.workflow import (
 	employee_user,
@@ -126,39 +127,6 @@ class AssetRequest(Document):
 				[self.owner, employee_user(self.requested_by)],
 				template.format(self.name, self.asset_name or self.asset or ""),
 			)
-
-
-@frappe.whitelist()
-def create_purchase_order(name):
-	"""Draft Purchase Order for an approved request."""
-	req = frappe.get_doc("Asset Request", name)
-	req.check_permission("write")
-	if req.workflow_state not in ("Approved", "Ordered"):
-		frappe.throw(_("Approve the request before creating a Purchase Order."))
-	if req.purchase_order and frappe.db.get_value("Purchase Order", req.purchase_order, "docstatus") != 2:
-		return req.purchase_order
-	missing = [label for field, label in (("item_code", _("Item")), ("preferred_vendor", _("Vendor"))) if not req.get(field)]
-	require(req, _("Purchase Order"), missing)
-
-	po = frappe.new_doc("Purchase Order")
-	po.company = req.company
-	po.supplier = req.preferred_vendor
-	po.transaction_date = today()
-	po.schedule_date = req.required_by or today()
-	rate = (req.estimated_cost or 0) / (req.qty or 1)
-	po.append(
-		"items",
-		{
-			"item_code": req.item_code,
-			"qty": req.qty or 1,
-			"rate": rate,
-			"schedule_date": req.required_by or today(),
-		},
-	)
-	po.insert()  # respects the user's Purchase Order permissions
-
-	req.db_set("purchase_order", po.name)
-	return po.name
 
 
 @frappe.whitelist()

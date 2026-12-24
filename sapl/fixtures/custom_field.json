@@ -224,6 +224,7 @@
     "fieldtype": "Section Break",
     "insert_after": "purchase_date",
     "collapsible": 1,
+    "hidden": 1,
     "name": "Asset-custom_purchase_bills_section"
   },
   {
@@ -236,6 +237,7 @@
     "fieldtype": "Table",
     "options": "Asset Purchase Bill",
     "insert_after": "custom_purchase_bills_section",
+    "hidden": 1,
     "name": "Asset-custom_purchase_bills"
   },
   {

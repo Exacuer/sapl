@@ -84,7 +84,10 @@ def get_asset_history(asset):
 		"storage": a.get("custom_storage_capacity"),
 		"windows_license": a.get("custom_windows_license"),
 		"other_specs": a.get("custom_other_hardware_specs"),
-		"supplier": a.get("supplier"),
+		"supplier": a.get("custom_vendor_name") or a.get("supplier"),
+		"purchase_order_no": a.get("custom_purchase_order_no"),
+		"invoice_no": a.get("custom_invoice_no"),
+		"invoice_date": a.get("custom_invoice_date"),
 		"purchase_receipt": a.purchase_receipt,
 		"purchase_invoice": a.purchase_invoice,
 		"disposal_date": a.disposal_date,
@@ -126,9 +129,15 @@ def get_asset_history(asset):
 	purchase_doc = ("Purchase Receipt", a.purchase_receipt) if a.purchase_receipt else (
 		("Purchase Invoice", a.purchase_invoice) if a.purchase_invoice else (None, None)
 	)
-	add(a.purchase_date, "purchase", _("Purchased") + (f" · {a.supplier}" if a.get("supplier") else ""),
+	vendor = a.get("custom_vendor_name") or a.get("supplier")
+	purchase_detail = [frappe.format_value(asset_cost(a), {"fieldtype": "Currency"}) if asset_cost(a) else None]
+	if a.get("custom_purchase_order_no"):
+		purchase_detail.append(_("PO {0}").format(a.custom_purchase_order_no))
+	if a.get("custom_invoice_no"):
+		purchase_detail.append(_("Bill {0}").format(a.custom_invoice_no))
+	add(a.purchase_date, "purchase", _("Purchased") + (f" · {vendor}" if vendor else ""),
 		purchase_doc[0], purchase_doc[1],
-		frappe.format_value(asset_cost(a), {"fieldtype": "Currency"}) if asset_cost(a) else None)
+		" · ".join(filter(None, purchase_detail)) or None)
 	add(a.creation, "created", _("Asset record created"), detail=_("by {0}").format(a.owner))
 
 	# Movements

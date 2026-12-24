@@ -11,27 +11,7 @@ def execute():
 	frappe.reload_doc("sapl_hr", "doctype", "asset_disposal_request")
 	sync_fixtures("sapl")
 
-	build_workflow(
-		"Asset Request Workflow",
-		"Asset Request",
-		states=(
-			("Requested", "0", "Infra Team"),
-			("Approved", "0", "Infra Team"),
-			("Rejected", "0", "HR Manager"),
-			("Ordered", "0", "Infra Team"),
-			("Received", "1", "Infra Team"),
-			("Cancelled", "2", "HR Manager"),
-		),
-		transitions=(
-			("Requested", "Approve", "Approved", APPROVERS, 0),
-			("Requested", "Reject", "Rejected", APPROVERS, 0),
-			("Rejected", "Reopen", "Requested", APPROVERS, 1),
-			("Approved", "Mark Ordered", "Ordered", OPERATORS, 1),
-			("Approved", "Fulfil from Stock", "Received", OPERATORS, 1),
-			("Ordered", "Mark Received", "Received", OPERATORS, 1),
-			("Received", "Cancel", "Cancelled", APPROVERS, 1),
-		),
-	)
+	build_asset_request_workflow()
 
 	build_workflow(
 		"Asset Disposal Workflow",
@@ -51,6 +31,32 @@ def execute():
 	)
 
 	add_workspace_shortcuts()
+
+
+def build_asset_request_workflow():
+	"""No purchase step: once approved, the asset is created from the request (or a
+	spare is picked) and the request is marked Received. "Ordered" stays only so
+	requests already in it can still be completed."""
+	build_workflow(
+		"Asset Request Workflow",
+		"Asset Request",
+		states=(
+			("Requested", "0", "Infra Team"),
+			("Approved", "0", "Infra Team"),
+			("Rejected", "0", "HR Manager"),
+			("Ordered", "0", "Infra Team"),
+			("Received", "1", "Infra Team"),
+			("Cancelled", "2", "HR Manager"),
+		),
+		transitions=(
+			("Requested", "Approve", "Approved", APPROVERS, 0),
+			("Requested", "Reject", "Rejected", APPROVERS, 0),
+			("Rejected", "Reopen", "Requested", APPROVERS, 1),
+			("Approved", "Mark Received", "Received", OPERATORS, 1),
+			("Ordered", "Mark Received", "Received", OPERATORS, 1),
+			("Received", "Cancel", "Cancelled", APPROVERS, 1),
+		),
+	)
 
 
 SHORTCUTS = (
