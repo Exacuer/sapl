@@ -1,10 +1,10 @@
 import frappe
 from frappe.utils import today
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
 def get_dashboard_data():
-    # Bypass permissions for local development via Vite proxy
-    frappe.set_user('Administrator')
+    # Same roles as the Sapl HR Dashboard page
+    frappe.only_for(('HR User', 'HR Manager', 'System Manager'))
     
     # 1. Total Employees
     total_employees = frappe.db.count('Employee', {'status': 'Active'})
