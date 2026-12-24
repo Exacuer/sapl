@@ -63,3 +63,15 @@ def link_asset_request(doc, method=None):
 	current = frappe.db.get_value("Asset Request", doc.custom_asset_request, "asset")
 	if not current:
 		frappe.db.set_value("Asset Request", doc.custom_asset_request, "asset", doc.name)
+
+
+def sync_spare_flag(doc, method=None):
+	"""Scrapping, selling or restoring an asset changes its status through `db_set`, which runs
+	`on_change` but no movement hook, so recompute the Spare flag here."""
+	if doc.docstatus != 1:
+		return
+	disposed = doc.status in ("Scrapped", "Sold")
+	if (disposed and doc.custom_is_spare_asset) or doc.has_value_changed("status"):
+		from sapl.doc_events.asset_movement import set_asset_spare_status
+
+		set_asset_spare_status(doc.name)

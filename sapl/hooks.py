@@ -185,6 +185,7 @@ doc_events = {
             "sapl.doc_events.asset.set_barcode_no",
         ],
         "after_insert": "sapl.doc_events.asset.link_asset_request",
+        "on_change": "sapl.doc_events.asset.sync_spare_flag",
         "before_update_after_submit": [
             "sapl.doc_events.asset.validate_purchase_date",
             "sapl.doc_events.asset.set_barcode_no",
