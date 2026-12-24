@@ -120,11 +120,13 @@ frappe.ui.form.on('Asset', {
     refresh(frm) {
         if (frm.is_new()) return;
         frm.add_custom_button(__('View History'), () => open_asset_history(frm.doc.name));
+        // Saving a new asset refreshes the form twice in a row; only the latest call renders
+        const call_id = (frm._sapl_lc_call = (frm._sapl_lc_call || 0) + 1);
         frappe.call({
             method: 'sapl.api.asset_lifecycle.get_lifecycle',
             args: { asset: frm.doc.name },
         }).then(({ message }) => {
-            if (!message) return;
+            if (!message || call_id !== frm._sapl_lc_call) return;
             render_lifecycle(frm, message);
             if (frm.doc.docstatus === 1 && !message.disposal && !['Scrapped', 'Sold'].includes(frm.doc.status)) {
                 frm.add_custom_button(__('Request Disposal'), () => {
@@ -226,7 +228,8 @@ function render_lifecycle(frm, lc) {
     sapl_lc_style();
     // re-rendered on every refresh; a card moved out of the dashboard is not cleared by it
     frm.layout.wrapper.find('.sapl-lc-host').remove();
-    const $section = frm.dashboard.add_section(html, __('Lifecycle'));
+    frm.layout.wrapper.find('.form-dashboard-section.sapl-lc-section').remove();
+    const $section = frm.dashboard.add_section(html, __('Lifecycle'), 'sapl-lc-section');
     sapl_lc_place(frm, $section);
     $section.find('.sapl-lc-step.clickable').on('click', function () {
         const step = shown[Number($(this).attr('data-step'))];
@@ -284,3 +287,19 @@ function sapl_lc_style() {
     .sapl-lc-history { font-size:12px; cursor:pointer; }
     `).appendTo('head');
 }
+
+// Manage menu: drop ERPNext actions that bypass Sapl's processes
+// - Repair Asset: duplicate of "Report Repair" (asset_repair workflow + checklist)
+// - Scrap Asset / Sell Asset: disposal goes through the approved Asset Disposal Request
+// Accounting actions stay for accounts users only.
+frappe.ui.form.on('Asset', {
+    refresh(frm) {
+        if (frm.doc.docstatus !== 1) return;
+        ['Repair Asset', 'Scrap Asset', 'Sell Asset'].forEach((label) => frm.remove_custom_button(label, 'Manage'));
+        const accounts = ['Accounts User', 'Accounts Manager', 'System Manager'].some((r) => frappe.user.has_role(r));
+        if (!accounts) {
+            ['Split Asset', 'Adjust Asset Value', 'Create Depreciation Entry', 'View General Ledger']
+                .forEach((label) => frm.remove_custom_button(label, 'Manage'));
+        }
+    },
+});
