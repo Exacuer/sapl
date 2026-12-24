@@ -25,6 +25,11 @@ SETUP_PATCHES = (
 	"sapl.patches.recruitment_offer_statuses",
 	"sapl.patches.asset_lifecycle_templates",
 	"sapl.patches.rehire_prerequisites",
+	"sapl.patches.asset_workspace_reports",
+	"sapl.patches.employee_register_form_i",
+	"sapl.patches.asset_request_without_purchase",
+	"sapl.patches.asset_software_section",
+	"sapl.patches.employee_register_in_lifecycle_workspace",
 )
 
 
