@@ -31,5 +31,7 @@ sapl.patches.run_setup_patches
 sapl.patches.lifecycle_templates_for_all_companies
 sapl.patches.asset_workspace_reports #2
 sapl.patches.clear_spare_flag_on_disposed_assets
+sapl.patches.employee_register_form_i
 sapl.patches.asset_request_without_purchase
 sapl.patches.asset_software_section
+sapl.patches.employee_register_in_lifecycle_workspace
