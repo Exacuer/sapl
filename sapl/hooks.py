@@ -42,7 +42,7 @@ add_to_apps_screen = [
 	}
 ]
 
-boot_session = ["sapl.boot.limit_desktop_apps"]
+boot_session = ["sapl.setup.boot.limit_desktop_apps"]
 
 website_route_rules = [
 	{"from_route": "/sapl_hr/<path:app_path>", "to_route": "sapl_hr"},
@@ -121,9 +121,9 @@ doctype_js = {
 # Installation
 # ------------
 
-# before_install = "sapl.install.before_install"
-after_install = "sapl.install.after_install"
-after_migrate = "sapl.setup.after_migrate"
+# before_install = "sapl.setup.install.before_install"
+after_install = "sapl.setup.install.after_install"
+after_migrate = "sapl.setup.defaults.after_migrate"
 
 # Uninstallation
 # ------------
@@ -194,26 +194,26 @@ doc_events = {
         "before_validate": "sapl.doc_events.asset_repair.before_validate",
         "validate": [
             "sapl.doc_events.asset_repair.validate",
-            "sapl.lifecycle_checklist.validate",
+            "sapl.assets.lifecycle_checklist.validate",
         ],
         "after_insert": "sapl.doc_events.asset_repair.after_insert",
         # Frappe v15 also runs on_update when a document is submitted (Mark Repaired)
         "on_update": [
             "sapl.doc_events.asset_repair.on_update",
-            "sapl.lifecycle_checklist.on_update",
+            "sapl.assets.lifecycle_checklist.on_update",
         ],
-        "before_update_after_submit": "sapl.lifecycle_checklist.before_update_after_submit",
-        "on_update_after_submit": "sapl.lifecycle_checklist.on_update",
-        "on_cancel": "sapl.lifecycle_checklist.sync_todos",
+        "before_update_after_submit": "sapl.assets.lifecycle_checklist.before_update_after_submit",
+        "on_update_after_submit": "sapl.assets.lifecycle_checklist.on_update",
+        "on_cancel": "sapl.assets.lifecycle_checklist.sync_todos",
     },
     # Asset Lifecycle Template checklists (Asset Repair above)
     **{
         doctype: {
-            "validate": "sapl.lifecycle_checklist.validate",
-            "on_update": "sapl.lifecycle_checklist.on_update",
-            "before_update_after_submit": "sapl.lifecycle_checklist.before_update_after_submit",
-            "on_update_after_submit": "sapl.lifecycle_checklist.on_update",
-            "on_cancel": "sapl.lifecycle_checklist.sync_todos",
+            "validate": "sapl.assets.lifecycle_checklist.validate",
+            "on_update": "sapl.assets.lifecycle_checklist.on_update",
+            "before_update_after_submit": "sapl.assets.lifecycle_checklist.before_update_after_submit",
+            "on_update_after_submit": "sapl.assets.lifecycle_checklist.on_update",
+            "on_cancel": "sapl.assets.lifecycle_checklist.sync_todos",
         }
         for doctype in ("Asset Request", "Asset Disposal Request")
     },
@@ -231,15 +231,15 @@ doc_events = {
         "validate": "sapl.doc_events.job_applicant.validate",
     },
     "Employee Onboarding": {
-        "validate": "sapl.employee_onboarding_documents.copy_from_job_applicant",
+        "validate": "sapl.hr.employee_onboarding_documents.copy_from_job_applicant",
     },
     "Employee": {
-        # Rehire: fill the new profile from the previous record (sapl.rehire)
-        "before_insert": "sapl.rehire.apply_rehire",
-        "validate": "sapl.rehire.validate",
+        # Rehire: fill the new profile from the previous record (sapl.hr.rehire)
+        "before_insert": "sapl.hr.rehire.apply_rehire",
+        "validate": "sapl.hr.rehire.validate",
         "after_insert": [
-            "sapl.employee_onboarding_documents.copy_attachments_to_employee",
-            "sapl.rehire.after_insert",
+            "sapl.hr.employee_onboarding_documents.copy_attachments_to_employee",
+            "sapl.hr.rehire.after_insert",
         ],
     },
 }
@@ -268,7 +268,7 @@ doc_events = {
 # Testing
 # -------
 
-# before_tests = "sapl.install.before_tests"
+# before_tests = "sapl.setup.install.before_tests"
 
 # Overriding Methods
 # ------------------------------

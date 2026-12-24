@@ -6,8 +6,8 @@ import frappe
 
 from frappe import _
 
-from sapl.compat import asset_cost_field
-from sapl.utils_asset import add_barcode_column
+from sapl.utils.compat import asset_cost_field
+from sapl.utils.asset import add_barcode_column
 
 
 def execute(filters=None):

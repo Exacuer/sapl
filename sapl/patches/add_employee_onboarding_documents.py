@@ -1,6 +1,6 @@
 import frappe
 
-from sapl.employee_onboarding_documents import ensure_employee_onboarding_documents
+from sapl.hr.employee_onboarding_documents import ensure_employee_onboarding_documents
 
 
 def execute():

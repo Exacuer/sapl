@@ -1,5 +1,5 @@
 // Checklist from an Asset Lifecycle Template (Asset Request, Asset Repair, Asset Disposal Request).
-// Included from each form script; see sapl/lifecycle_checklist.py.
+// Included from each form script; see sapl/assets/lifecycle_checklist.py.
 frappe.provide('sapl_hr');
 
 sapl_hr.lifecycle_checklist = {
@@ -37,7 +37,7 @@ sapl_hr.lifecycle_checklist = {
         if (!frm.is_new() && !closed && frm.perm[0] && frm.perm[0].write) {
             frm.add_custom_button(__('Refresh from Template'), () => {
                 frappe.call({
-                    method: 'sapl.lifecycle_checklist.refresh_from_template',
+                    method: 'sapl.assets.lifecycle_checklist.refresh_from_template',
                     args: { doctype: frm.doctype, name: frm.doc.name },
                     freeze: true,
                 }).then(({ message }) => {
@@ -78,7 +78,7 @@ sapl_hr.lifecycle_checklist = {
                     return;
                 }
                 frappe.call({
-                    method: 'sapl.lifecycle_checklist.complete_activities',
+                    method: 'sapl.assets.lifecycle_checklist.complete_activities',
                     args: { doctype: frm.doctype, name: frm.doc.name, rows: values.rows, status: values.status, remarks: values.remarks },
                     freeze: true,
                 }).then(({ message }) => {

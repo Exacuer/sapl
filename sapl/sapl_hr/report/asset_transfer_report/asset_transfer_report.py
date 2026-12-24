@@ -5,7 +5,7 @@ import re
 import frappe
 from frappe import _
 
-from sapl.utils_asset import add_barcode_column
+from sapl.utils.asset import add_barcode_column
 
 
 def execute(filters=None):

@@ -5,10 +5,10 @@ from __future__ import annotations
 
 import frappe
 
-from sapl.compat import save_standard_web_form
+from sapl.utils.compat import save_standard_web_form
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
-from sapl.job_application_documents import DOCUMENT_FIELDS, GRID_COLUMNS, _grid_columns
+from sapl.hr.job_application_documents import DOCUMENT_FIELDS, GRID_COLUMNS, _grid_columns
 
 DOCTYPE = "Employee Onboarding"
 WEB_FORM = "employee-onboarding-final"

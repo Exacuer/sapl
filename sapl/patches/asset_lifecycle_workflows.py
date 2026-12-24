@@ -3,7 +3,7 @@
 import frappe
 from frappe.utils.fixtures import sync_fixtures
 
-from sapl.utils_workflow import APPROVERS, OPERATORS, build_workflow
+from sapl.utils.workflow import APPROVERS, OPERATORS, build_workflow
 
 
 def execute():

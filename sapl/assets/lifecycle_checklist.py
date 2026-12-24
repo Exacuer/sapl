@@ -19,7 +19,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, cint, now_datetime, today
 
-from sapl.utils_workflow import notify, require
+from sapl.utils.workflow import notify, require
 
 CHILD_DOCTYPE = "Asset Lifecycle Checklist"
 TEMPLATE_DOCTYPE = "Asset Lifecycle Template"

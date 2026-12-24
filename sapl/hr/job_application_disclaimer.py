@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import frappe
 
-from sapl.compat import save_standard_web_form
+from sapl.utils.compat import save_standard_web_form
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 DISCLAIMER_TEXT = (

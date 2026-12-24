@@ -1,4 +1,4 @@
-// Rehire offers (sapl/rehire.py): create the new Employee profile from the accepted offer.
+// Rehire offers (sapl/hr/rehire.py): create the new Employee profile from the accepted offer.
 frappe.ui.form.on('Job Offer', {
     refresh(frm) {
         if (!frm.doc.custom_rehire_of) return;
@@ -25,7 +25,7 @@ frappe.ui.form.on('Job Offer', {
             frm.remove_custom_button(__('Create Employee'));
             frm.add_custom_button(__('Create Rehire Employee'), () => {
                 frappe.call({
-                    method: 'sapl.rehire.create_rehire_employee',
+                    method: 'sapl.hr.rehire.create_rehire_employee',
                     args: { job_offer: frm.doc.name },
                     freeze: true,
                     freeze_message: __('Creating Employee...'),

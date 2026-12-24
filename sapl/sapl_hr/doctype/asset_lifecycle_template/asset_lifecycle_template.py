@@ -1,12 +1,12 @@
 # Copyright (c) 2026, parag and contributors
 # For license information, please see license.txt
-"""Predefined activities for an asset process; see sapl.lifecycle_checklist."""
+"""Predefined activities for an asset process; see sapl.assets.lifecycle_checklist."""
 
 import frappe
 from frappe import _
 from frappe.model.document import Document
 
-from sapl.lifecycle_checklist import get_stages, get_sub_types
+from sapl.assets.lifecycle_checklist import get_stages, get_sub_types
 
 
 class AssetLifecycleTemplate(Document):

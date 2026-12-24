@@ -8,7 +8,7 @@ import re
 import frappe
 from frappe.utils import get_last_day, getdate, today
 
-from sapl.compat import interview_round_doctype, interview_round_field, interview_round_name_field
+from sapl.utils.compat import interview_round_doctype, interview_round_field, interview_round_name_field
 
 from sapl.api.dashboard.common import (
 	LOCATIONS,

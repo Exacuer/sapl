@@ -1,6 +1,6 @@
 import frappe
 
-from sapl.job_application_documents import ensure_web_forms
+from sapl.hr.job_application_documents import ensure_web_forms
 
 
 def execute():

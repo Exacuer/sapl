@@ -1,6 +1,6 @@
 import frappe
 
-from sapl.compat import interview_round_field
+from sapl.utils.compat import interview_round_field
 
 def update_latest_interview_round(doc, method=None):
     """

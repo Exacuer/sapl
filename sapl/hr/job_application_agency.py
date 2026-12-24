@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import frappe
 
-from sapl.compat import save_standard_web_form
+from sapl.utils.compat import save_standard_web_form
 
-from sapl.job_application_disclaimer import WEB_FORMS
+from sapl.hr.job_application_disclaimer import WEB_FORMS
 
 AGENCY_FIELD = "custom_agency_name_"
 OTHER_AGENCY_FIELD = "custom_preferance_person_agency_name_"

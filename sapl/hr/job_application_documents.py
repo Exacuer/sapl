@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import frappe
 
-from sapl.compat import save_standard_web_form
+from sapl.utils.compat import save_standard_web_form
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
-from sapl.job_application_disclaimer import WEB_FORMS
+from sapl.hr.job_application_disclaimer import WEB_FORMS
 
 # (fieldname, label, required on the web form). Shown right after Resume
 # Attachment, in this order. Only required on the web form, not on the

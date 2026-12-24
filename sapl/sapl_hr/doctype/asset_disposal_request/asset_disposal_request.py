@@ -14,8 +14,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate, today
 
-from sapl.compat import sell_qty_kwarg
-from sapl.utils_workflow import employee_user, notify, require, session_employee, users_with_role
+from sapl.utils.compat import sell_qty_kwarg
+from sapl.utils.workflow import employee_user, notify, require, session_employee, users_with_role
 
 OPEN_STATES = ("Requested", "Approved")
 FINAL_ASSET_STATUSES = ("Scrapped", "Sold", "Capitalized", "Decapitalized")

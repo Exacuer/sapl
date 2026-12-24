@@ -1,5 +1,5 @@
 import frappe
-from sapl.setup import after_migrate
+from sapl.setup.defaults import after_migrate
 
 
 def execute():

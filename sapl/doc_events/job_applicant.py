@@ -5,7 +5,7 @@ from frappe.utils import cint, now_datetime
 
 def validate(doc, method=None):
 	"""Require disclaimer acceptance for new Job Applicants; stamp acceptance time."""
-	from sapl.job_application_agency import validate_other_agency
+	from sapl.hr.job_application_agency import validate_other_agency
 
 	validate_other_agency(doc)
 

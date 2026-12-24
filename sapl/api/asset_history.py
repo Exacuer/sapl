@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 from frappe.utils import date_diff, getdate, now_datetime
 
-from sapl.compat import asset_cost
+from sapl.utils.compat import asset_cost
 
 PURPOSE_LABELS = {
 	"Issue": _("Issued"),

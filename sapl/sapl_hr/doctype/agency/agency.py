@@ -4,7 +4,7 @@
 # import frappe
 from frappe.model.document import Document
 
-from sapl.job_application_agency import ensure_web_forms
+from sapl.hr.job_application_agency import ensure_web_forms
 
 
 class Agency(Document):

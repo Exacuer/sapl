@@ -3,7 +3,7 @@ import json
 import frappe
 from frappe.utils.fixtures import sync_fixtures
 
-from sapl.utils_asset import clean_barcode
+from sapl.utils.asset import clean_barcode
 
 
 def execute():

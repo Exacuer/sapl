@@ -46,7 +46,7 @@ def get_lifecycle(asset):
 	movements = frappe.db.count(
 		"Asset Movement Item", {"asset": asset, "docstatus": 1, "parenttype": "Asset Movement"}
 	)
-	from sapl.lifecycle_checklist import get_progress
+	from sapl.assets.lifecycle_checklist import get_progress
 
 	for doctype, row in (("Asset Request", request), ("Asset Repair", open_repair), ("Asset Disposal Request", disposal)):
 		if row:

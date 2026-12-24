@@ -27,7 +27,7 @@ frappe.ui.form.on('Asset Lifecycle Template', {
 function load_process_options(frm) {
     if (!frm.doc.process_type) return;
     frappe.call({
-        method: 'sapl.lifecycle_checklist.get_process_options',
+        method: 'sapl.assets.lifecycle_checklist.get_process_options',
         args: { process_type: frm.doc.process_type },
     }).then(({ message }) => {
         frm._lc_stages = message.stages;

@@ -1,6 +1,6 @@
 import frappe
 
-from sapl.job_application_documents import ensure_job_application_documents
+from sapl.hr.job_application_documents import ensure_job_application_documents
 
 
 def execute():

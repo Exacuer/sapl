@@ -9,7 +9,7 @@
 import frappe
 from frappe.utils.fixtures import sync_fixtures
 
-from sapl.compat import interview_round_doctype, interview_round_name_field
+from sapl.utils.compat import interview_round_doctype, interview_round_name_field
 
 STAGES = ("Offer Accepted", "Offer Rejected", "Joined")
 

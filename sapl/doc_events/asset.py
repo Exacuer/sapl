@@ -51,7 +51,7 @@ def validate_purchase_date(doc, method=None):
 
 def set_barcode_no(doc, method=None):
 	"""Keep a plain-text copy of the Barcode for list views, filters and reports."""
-	from sapl.utils_asset import clean_barcode
+	from sapl.utils.asset import clean_barcode
 
 	doc.custom_barcode_no = clean_barcode(doc.get("custom_barcode")) or None
 

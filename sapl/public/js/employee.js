@@ -1,4 +1,4 @@
-// Rehire a former employee (sapl/rehire.py) and show every tenure of this person.
+// Rehire a former employee (sapl/hr/rehire.py) and show every tenure of this person.
 frappe.ui.form.on('Employee', {
     refresh(frm) {
         if (frm.is_new()) return;
@@ -14,7 +14,7 @@ frappe.ui.form.on('Employee', {
         if (frm.doc.status !== 'Left') return;
 
         frappe.call({
-            method: 'sapl.rehire.get_rehire_status',
+            method: 'sapl.hr.rehire.get_rehire_status',
             args: { employee: frm.doc.name },
         }).then(({ message: st }) => {
             if (!st) return;
@@ -70,7 +70,7 @@ function rehire_dialog(frm) {
         primary_action_label: __('Create Offer'),
         primary_action(values) {
             frappe.call({
-                method: 'sapl.rehire.create_rehire_offer',
+                method: 'sapl.hr.rehire.create_rehire_offer',
                 args: { employee: frm.doc.name, values },
                 freeze: true,
                 freeze_message: __('Creating Job Offer...'),
@@ -89,7 +89,7 @@ function render_employment_history(frm) {
     const field = frm.fields_dict.custom_employment_history_html;
     if (!field) return;
     frappe.call({
-        method: 'sapl.rehire.get_employment_history',
+        method: 'sapl.hr.rehire.get_employment_history',
         args: { employee: frm.doc.name },
     }).then(({ message: rows }) => {
         const esc = frappe.utils.escape_html;

@@ -3,7 +3,7 @@
 import frappe
 
 from sapl.api.dashboard.common import DEFAULT_INTERVIEW_ROUNDS, LOCATIONS
-from sapl.compat import interview_round_doctype, interview_round_name_field
+from sapl.utils.compat import interview_round_doctype, interview_round_name_field
 
 DEFAULT_SKILL = "General"
 
@@ -45,10 +45,10 @@ def after_migrate():
 	ensure_return_reasons()
 	ensure_asset_softwares()
 	link_asset_masters_in_assets_workspace()
-	from sapl.job_application_disclaimer import ensure_job_application_disclaimer
+	from sapl.hr.job_application_disclaimer import ensure_job_application_disclaimer
 
 	ensure_job_application_disclaimer()
-	from sapl.job_application_agency import ensure_job_application_agency
+	from sapl.hr.job_application_agency import ensure_job_application_agency
 
 	ensure_job_application_agency()
 	use_sapl_org_chart_in_sidebar()

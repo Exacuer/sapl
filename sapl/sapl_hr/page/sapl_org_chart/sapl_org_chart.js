@@ -1,5 +1,5 @@
 // v16: HRMS's organizational-chart is a Frappe UI app there, so Sapl's tree lives on this page
-// and the HR Setup sidebar points here (sapl.setup.use_sapl_org_chart_in_sidebar).
+// and the HR Setup sidebar points here (sapl.setup.defaults.use_sapl_org_chart_in_sidebar).
 frappe.provide('sapl_hr');
 sapl_hr.mount_org_chart = function (page_name) {
     frappe.pages[page_name].on_page_load = function (wrapper) {

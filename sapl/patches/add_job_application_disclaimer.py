@@ -1,6 +1,6 @@
 import frappe
 
-from sapl.job_application_disclaimer import ensure_job_application_disclaimer
+from sapl.hr.job_application_disclaimer import ensure_job_application_disclaimer
 
 
 def execute():

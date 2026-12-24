@@ -15,7 +15,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import today
 
-from sapl.utils_workflow import (
+from sapl.utils.workflow import (
 	employee_user,
 	is_it_user,
 	notify,
