@@ -26,3 +26,5 @@ frappe.ui.form.on('Asset Repair', {
         sapl_hr.lifecycle_checklist.refresh(frm, 'custom_lifecycle_checklist', 'custom_lifecycle_template');
     },
 });
+
+sapl_hr.lifecycle_checklist.setup('Asset Repair', 'custom_lifecycle_checklist', 'custom_lifecycle_template', ['asset', 'company', 'custom_repair_type']);

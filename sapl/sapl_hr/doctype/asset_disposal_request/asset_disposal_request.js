@@ -38,3 +38,5 @@ frappe.ui.form.on('Asset Disposal Request', {
         sapl_hr.lifecycle_checklist.refresh(frm, 'lifecycle_checklist', 'lifecycle_template');
     },
 });
+
+sapl_hr.lifecycle_checklist.setup('Asset Disposal Request', 'lifecycle_checklist', 'lifecycle_template', ['disposal_type', 'company', 'asset_category', 'asset']);

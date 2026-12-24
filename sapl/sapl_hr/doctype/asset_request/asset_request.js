@@ -96,3 +96,5 @@ frappe.ui.form.on('Asset Request', {
         sapl_hr.lifecycle_checklist.refresh(frm, 'lifecycle_checklist', 'lifecycle_template');
     },
 });
+
+sapl_hr.lifecycle_checklist.setup('Asset Request', 'lifecycle_checklist', 'lifecycle_template', ['request_type', 'company', 'asset_category', 'asset']);

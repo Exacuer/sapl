@@ -147,6 +147,25 @@ def current_state(doc):
 	return None
 
 
+@frappe.whitelist()
+def preview_checklist(doc):
+	"""Template and activities for an unsaved document, so the form shows who does what
+	before it is saved. Uses the document's template if set, else the best match."""
+	doc = frappe.get_doc(frappe.parse_json(doc))
+	if doc.doctype not in PROCESSES:
+		frappe.throw(_("Not an asset lifecycle document"))
+	frappe.has_permission(doc.doctype, "create", throw=True)
+	cfg = PROCESSES[doc.doctype]
+	template = doc.get(cfg.template) or find_template(doc)
+	if not template or not frappe.db.exists(TEMPLATE_DOCTYPE, template):
+		return {"template": None, "rows": []}
+	rows = [
+		{**{f: act.get(f) for f in DEFINITION_FIELDS}, "status": "Open"}
+		for act in frappe.get_doc(TEMPLATE_DOCTYPE, template).activities
+	]
+	return {"template": template, "rows": rows}
+
+
 # ---------------------------------------------------------------- document events
 
 
@@ -154,8 +173,11 @@ def validate(doc, method=None):
 	cfg = PROCESSES[doc.doctype]
 	prev = doc.get_doc_before_save()
 
-	if doc.is_new() and not doc.get(cfg.table):
+	if doc.is_new():
+		# The form shows the template's activities before saving (preview_checklist); rebuild
+		# them here so the saved checklist always matches the template exactly
 		template = doc.get(cfg.template) or find_template(doc)
+		doc.set(cfg.table, [])
 		if template:
 			doc.set(cfg.template, template)
 			apply_template(doc, template)

@@ -3,6 +3,49 @@
 frappe.provide('sapl_hr');
 
 sapl_hr.lifecycle_checklist = {
+    // On a new document, show the template's activities (stage, role, mandatory, ...) as soon
+    // as the template is known, refreshing when a field that picks the template changes.
+    // The server rebuilds the same rows from the template on save.
+    setup(doctype, table, template_field, trigger_fields) {
+        const handlers = {
+            onload_post_render(frm) { sapl_hr.lifecycle_checklist.preview(frm, table, template_field); },
+            [template_field](frm) {
+                if (frm._lc_setting) return;
+                sapl_hr.lifecycle_checklist.preview(frm, table, template_field);
+            },
+        };
+        for (const field of trigger_fields) {
+            handlers[field] = (frm) => sapl_hr.lifecycle_checklist.preview(frm, table, template_field);
+        }
+        frappe.ui.form.on(doctype, handlers);
+    },
+    preview(frm, table, template_field) {
+        if (!frm.is_new()) return;
+        // A template the user picked is kept; one we picked is re-picked when the fields change
+        const manual = frm.doc[template_field] && frm.doc[template_field] !== frm._lc_auto_template;
+        const doc = Object.assign({}, frm.doc, { [table]: [] });
+        if (!manual) doc[template_field] = null;
+        frappe.call({
+            method: 'sapl.assets.lifecycle_checklist.preview_checklist',
+            args: { doc },
+        }).then(async ({ message }) => {
+            if (!message || !frm.is_new()) return;
+            if (!manual) {
+                frm._lc_auto_template = message.template;
+                if ((frm.doc[template_field] || null) !== message.template) {
+                    frm._lc_setting = true;
+                    try {
+                        await frm.set_value(template_field, message.template);
+                    } finally {
+                        frm._lc_setting = false;
+                    }
+                }
+            }
+            frm.clear_table(table);
+            for (const row of message.rows) frm.add_child(table, row);
+            frm.refresh_field(table);
+        });
+    },
     refresh(frm, table, template_field) {
         const grid = frm.fields_dict[table] && frm.fields_dict[table].grid;
         if (!grid) return;
