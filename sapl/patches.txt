@@ -32,3 +32,4 @@ sapl.patches.lifecycle_templates_for_all_companies
 sapl.patches.asset_workspace_reports #2
 sapl.patches.clear_spare_flag_on_disposed_assets
 sapl.patches.asset_request_without_purchase
+sapl.patches.asset_software_section

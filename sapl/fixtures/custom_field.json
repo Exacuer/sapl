@@ -165,7 +165,7 @@
     "fieldname": "custom_operating_systems_name",
     "label": "Operating Systems Name",
     "fieldtype": "Data",
-    "insert_after": "disposal_date"
+    "insert_after": "custom_software_section"
   },
   {
     "doctype": "Custom Field",
@@ -211,8 +211,36 @@
     "label": "Installed Software",
     "fieldtype": "Table MultiSelect",
     "options": "Installed Software",
-    "insert_after": "custom_ms_office_license_key",
+    "insert_after": "custom_software_cb",
     "name": "Asset-custom_installed_software"
+  },
+  {
+    "doctype": "Custom Field",
+    "dt": "Asset",
+    "module": "Sapl Hr",
+    "fieldname": "custom_software_section",
+    "fieldtype": "Section Break",
+    "insert_after": "disposal_date",
+    "name": "Asset-custom_software_section",
+    "label": "Software Details"
+  },
+  {
+    "doctype": "Custom Field",
+    "dt": "Asset",
+    "module": "Sapl Hr",
+    "fieldname": "custom_software_cb",
+    "fieldtype": "Column Break",
+    "insert_after": "custom_ms_office_license_key",
+    "name": "Asset-custom_software_cb"
+  },
+  {
+    "doctype": "Custom Field",
+    "dt": "Asset",
+    "module": "Sapl Hr",
+    "fieldname": "custom_software_table_section",
+    "fieldtype": "Section Break",
+    "insert_after": "custom_installed_software",
+    "name": "Asset-custom_software_table_section"
   },
   {
     "doctype": "Custom Field",
