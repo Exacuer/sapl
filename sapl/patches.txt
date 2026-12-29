@@ -35,3 +35,5 @@ sapl.patches.employee_register_form_i
 sapl.patches.asset_request_without_purchase
 sapl.patches.asset_software_section
 sapl.patches.employee_register_in_lifecycle_workspace
+sapl.patches.v1_0.complete_site_setup
+sapl.patches.v1_0.stop_asset_form_unsaved_on_open

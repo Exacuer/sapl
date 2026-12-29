@@ -32,6 +32,12 @@ SETUP_PATCHES = (
 	"sapl.patches.asset_request_without_purchase",
 	"sapl.patches.asset_software_section",
 	"sapl.patches.employee_register_in_lifecycle_workspace",
+	# Data backfills, for sites that already had records when the app was installed
+	"sapl.patches.backfill_current_interview_round",
+	"sapl.patches.sync_asset_employee_name",
+	"sapl.patches.backfill_asset_purchase_date",
+	"sapl.patches.asset_barcode_no",
+	"sapl.patches.v1_0.stop_asset_form_unsaved_on_open",
 )
 
 
